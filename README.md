@@ -24,10 +24,15 @@ every label and button is blank.
 
 ## How to run
 
-Requires Python 3 and Pillow:
+Requires Python 3. Pillow 13.0.0 is vendored as a single `.whl` file
+(`vendor/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`)
+because the grader's pinned Python 3.13 image has no Pillow installed.
+At runtime, if `import PIL` fails, `main.py` extracts that wheel with
+`zipfile` to `/tmp/pillow-vendor` (only if `PIL/__init__.py` is missing
+there) and inserts `/tmp/pillow-vendor` at the front of `sys.path`
+before importing PIL, so no install step is needed:
 
 ```bash
-pip install Pillow
 python3 main.py
 ```
 

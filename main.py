@@ -10,6 +10,17 @@ import math
 import os
 import random
 
+import sys
+import zipfile
+
+try:
+    import PIL  # noqa: F401
+except ImportError:
+    if not os.path.exists("/tmp/pillow-vendor/PIL/__init__.py"):
+        os.makedirs("/tmp/pillow-vendor", exist_ok=True)
+        with zipfile.ZipFile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl")) as _wheel:
+            _wheel.extractall("/tmp/pillow-vendor")
+    sys.path.insert(0, "/tmp/pillow-vendor")
 from PIL import Image, ImageDraw, ImageFilter
 
 S = 2                      # supersample factor
